@@ -1,4 +1,4 @@
-﻿body[data-world="demon"]{--red:#b29bff;--blue:#e2bcff;--border:#493363}
+body[data-world="demon"]{--red:#b29bff;--blue:#e2bcff;--border:#493363}
 body[data-world="demon"] .page-atmosphere{filter:hue-rotate(225deg)}
 body[data-world="demon"] .cinematic-scene,body[data-world="demon"] .intro-moon{filter:hue-rotate(225deg)}
 .cinematic-scene{background:radial-gradient(ellipse at 50% 45%,#69263d 0%,#291b31 40%,#12121e 75%)}
@@ -64,3 +64,19 @@ main:focus{outline:none}
 
 /* Keep the entry and intro overlays out of the layout once dismissed. */
 .intro[hidden],.entry-splash[hidden]{display:none!important}
+
+/* Cinzel typography */
+.hero h1,.intro-title strong,.entry-content h1{
+  font-family:"Cinzel Decorative",Georgia,serif;
+  font-weight:700;
+}
+.hero h1{font-size:clamp(42px,7.2vw,112px);letter-spacing:-.035em}
+.intro-title strong{font-size:clamp(38px,7.5vw,115px);letter-spacing:-.035em}
+.entry-content h1{font-size:clamp(25px,4.1vw,62px);letter-spacing:0}
+h2,h3,.brand,.nav-apply,.hero h1 span,.intro-title span,.entry-kicker,
+.world-switch button,#enter-site,.mark{
+  font-family:"Cinzel",Georgia,serif;
+}
+@media(max-width:760px){
+  .hero h1{font-size:clamp(36px,8.5vw,66px)}
+}
