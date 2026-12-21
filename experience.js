@@ -65,23 +65,27 @@
   audio.addEventListener("pause", updateSound);
   const splash = document.getElementById("entry-splash");
   const enter = document.getElementById("enter-site");
-  const background = Array.from(body.children).filter(el => el !== splash && el.tagName !== "SCRIPT");
-  splash.hidden = false;
-  body.classList.add("splash-active");
+  const background = Array.from(body.children).filter(el =>
+    el !== splash && el.tagName !== "SCRIPT" && el.tagName !== "NOSCRIPT");
   background.forEach(el => { el.inert = true; });
   enter.focus();
   enter.addEventListener("click", () => {
-    // Start playback within the click gesture to satisfy browser audio policies.
-    audio.play().then(() => {
-      status.textContent = "";
-      updateSound();
-    }).catch(() => {
-      updateSound();
-      status.textContent = "Soundtrack could not start. Use Enable music to try again.";
-    });
-    splash.hidden = true;
+    // Dismiss the splash first, even if playback or animation fails.
+    splash.style.setProperty("display", "none", "important");
+    splash.remove();
     body.classList.remove("splash-active");
     background.forEach(el => { el.inert = false; });
+    try {
+      audio.play().then(() => {
+        status.textContent = "";
+        updateSound();
+      }).catch(() => {
+        updateSound();
+        status.textContent = "Soundtrack could not start. Use Enable music to try again.";
+      });
+    } catch (error) {
+      status.textContent = "Soundtrack could not start. Use Enable music to try again.";
+    }
     try {
       playIntro();
       if (!reduced.matches) skip.focus({ preventScroll: true });
