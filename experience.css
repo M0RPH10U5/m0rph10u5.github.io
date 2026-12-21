@@ -512,3 +512,30 @@ h3,
     font-size: clamp(36px, 8.5vw, 66px)
   }
 }
+
+.discord-card {
+  margin-top: 36px;
+  padding: clamp(20px, 3vw, 36px);
+  border: 1px solid #674153;
+  border-radius: 5px;
+  background: linear-gradient(135deg, #281a2a, #16131f)
+}
+
+.discord-card h3 {
+  font-size: clamp(24px, 3vw, 38px);
+  margin-bottom: 8px
+}
+
+.discord-card #discord-status {
+  color: var(--muted);
+  margin-bottom: 16px
+}
+
+.discord-card iframe {
+  border: 0;
+  max-width: 100%
+}
+
+.discord-card [hidden] {
+  display: none !important
+}

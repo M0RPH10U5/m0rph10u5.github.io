@@ -1,89 +1,267 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#100d17">
-<meta name="description" content="Join the volunteer creative team behind Devil May Cry: The Lost Legacy, an independent fan-anime project.">
-<title>Devil May Cry: The Lost Legacy — Creative Recruitment</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cinzel+Decorative:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="experience.css?v=4">
-<script src="experience.js?v=4" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100d17">
+  <meta name="description"
+    content="Join the volunteer creative team behind Devil May Cry: The Lost Legacy, an independent fan-anime project.">
+  <title>Devil May Cry: The Lost Legacy — Creative Recruitment</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cinzel+Decorative:wght@400;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="experience.css?v=4">
+  <script src="experience.js?v=4" defer></script>
+  <script src="discord-widget.js?v=1" defer></script>
 </head>
+
 <body data-world="human" class="splash-active">
-<noscript><style>.entry-splash{display:none!important}body.splash-active{overflow:auto}</style><p>Enable JavaScript for the cinematic intro and music.</p></noscript>
-<div class="entry-splash" id="entry-splash" role="dialog" aria-modal="true" aria-labelledby="entry-title">
-  <div class="entry-scene" aria-hidden="true">
-    <div class="entry-moon"></div>
-    <div class="entry-cloud entry-cloud-back"></div>
-    <div class="entry-cloud entry-cloud-front"></div>
-    <div class="entry-vignette"></div>
+  <noscript>
+    <style>
+      .entry-splash {
+        display: none !important
+      }
+
+      body.splash-active {
+        overflow: auto
+      }
+    </style>
+    <p>Enable JavaScript for the cinematic intro and music.</p>
+  </noscript>
+  <div class="entry-splash" id="entry-splash" role="dialog" aria-modal="true" aria-labelledby="entry-title">
+    <div class="entry-scene" aria-hidden="true">
+      <div class="entry-moon"></div>
+      <div class="entry-cloud entry-cloud-back"></div>
+      <div class="entry-cloud entry-cloud-front"></div>
+      <div class="entry-vignette"></div>
+    </div>
+    <div class="entry-content">
+      <p class="entry-kicker">Devil May Cry · The Lost Legacy</p>
+      <h1 id="entry-title">Abandon Hope All Ye Who Enter Here.</h1>
+      <button id="enter-site" type="button">Enter</button>
+    </div>
   </div>
-  <div class="entry-content">
-    <p class="entry-kicker">Devil May Cry · The Lost Legacy</p>
-    <h1 id="entry-title">Abandon Hope All Ye Who Enter Here.</h1>
-    <button id="enter-site" type="button">Enter</button>
+  <div class="intro" id="intro" aria-label="Opening sequence" hidden>
+    <div class="intro-moon"></div>
+    <div class="intro-cloud"></div>
+    <div class="intro-title">
+      <p>AN INDEPENDENT FAN-ANIME</p><strong>Devil May Cry</strong><span>The Lost Legacy</span>
+    </div>
+    <button class="skip-intro" type="button">Skip intro ↓</button>
   </div>
-</div>
-<div class="intro" id="intro" aria-label="Opening sequence" hidden>
-<div class="intro-moon"></div><div class="intro-cloud"></div>
-<div class="intro-title"><p>AN INDEPENDENT FAN-ANIME</p><strong>Devil May Cry</strong><span>The Lost Legacy</span></div>
-<button class="skip-intro" type="button">Skip intro ↓</button>
-</div>
-<div class="sound-panel" aria-label="Experience controls">
-<button id="sound-toggle" type="button" aria-pressed="false">♪ Music off</button>
-<label class="volume-label">Volume <input id="volume" type="range" min="0" max="100" value="35"></label>
-<button id="replay" type="button">↻ Replay intro</button>
-<label class="file-label">Choose track<input id="track-file" type="file" accept="audio/*"></label>
-<audio id="soundtrack" src="assets/The Devil in Me.flac" preload="auto" loop></audio>
-<span id="sound-status" role="status" class="sound-status"></span>
-</div>
-<input type="checkbox" id="pause-motion" class="pause-motion">
-<div class="page-atmosphere" aria-hidden="true"><div class="ambient-glow"></div><div class="embers"><i style="--x:29%;--delay:-4.7s;--duration:8.9s;--drift:-48px"></i><i style="--x:24%;--delay:-9.0s;--duration:6.7s;--drift:-59px"></i><i style="--x:17%;--delay:-3.1s;--duration:11.6s;--drift:49px"></i><i style="--x:26%;--delay:-5.1s;--duration:10.6s;--drift:-73px"></i><i style="--x:58%;--delay:-6.2s;--duration:9.4s;--drift:19px"></i><i style="--x:63%;--delay:-7.3s;--duration:7.7s;--drift:23px"></i><i style="--x:11%;--delay:-6.2s;--duration:7.9s;--drift:-75px"></i><i style="--x:89%;--delay:-3.4s;--duration:9.8s;--drift:24px"></i><i style="--x:60%;--delay:-4.8s;--duration:11.1s;--drift:-51px"></i><i style="--x:84%;--delay:-3.3s;--duration:7.1s;--drift:-64px"></i><i style="--x:49%;--delay:-7.9s;--duration:11.8s;--drift:16px"></i><i style="--x:13%;--delay:-8.4s;--duration:6.8s;--drift:6px"></i><i style="--x:30%;--delay:-8.8s;--duration:7.0s;--drift:47px"></i><i style="--x:83%;--delay:-6.6s;--duration:12.2s;--drift:-27px"></i><i style="--x:74%;--delay:-1.8s;--duration:10.3s;--drift:-64px"></i><i style="--x:69%;--delay:-0.4s;--duration:9.6s;--drift:-31px"></i><i style="--x:18%;--delay:-7.4s;--duration:9.4s;--drift:69px"></i><i style="--x:56%;--delay:-3.6s;--duration:10.0s;--drift:11px"></i><i style="--x:54%;--delay:-1.7s;--duration:7.5s;--drift:73px"></i><i style="--x:12%;--delay:-6.8s;--duration:10.9s;--drift:0px"></i><i style="--x:89%;--delay:-4.5s;--duration:10.6s;--drift:46px"></i><i style="--x:64%;--delay:-7.9s;--duration:7.7s;--drift:-1px"></i><i style="--x:19%;--delay:-4.5s;--duration:9.8s;--drift:-8px"></i><i style="--x:65%;--delay:-8.4s;--duration:6.9s;--drift:49px"></i><i style="--x:89%;--delay:-6.9s;--duration:7.9s;--drift:8px"></i><i style="--x:31%;--delay:-0.1s;--duration:8.3s;--drift:7px"></i><i style="--x:28%;--delay:-3.4s;--duration:6.7s;--drift:28px"></i><i style="--x:32%;--delay:-4.8s;--duration:8.4s;--drift:26px"></i><i style="--x:22%;--delay:-8.4s;--duration:9.0s;--drift:-51px"></i><i style="--x:21%;--delay:-8.4s;--duration:11.9s;--drift:-74px"></i><i style="--x:25%;--delay:-9.8s;--duration:7.5s;--drift:-4px"></i><i style="--x:14%;--delay:-0.1s;--duration:11.5s;--drift:17px"></i><i style="--x:43%;--delay:-2.1s;--duration:10.1s;--drift:31px"></i><i style="--x:29%;--delay:-1.7s;--duration:9.1s;--drift:64px"></i><i style="--x:57%;--delay:-5.2s;--duration:9.1s;--drift:-60px"></i><i style="--x:75%;--delay:-0.8s;--duration:8.3s;--drift:-56px"></i><i style="--x:4%;--delay:-1.0s;--duration:10.7s;--drift:-53px"></i><i style="--x:97%;--delay:-6.6s;--duration:9.8s;--drift:12px"></i><i style="--x:19%;--delay:-6.4s;--duration:9.6s;--drift:-42px"></i><i style="--x:77%;--delay:-0.8s;--duration:7.7s;--drift:-76px"></i><i style="--x:17%;--delay:-4.3s;--duration:8.9s;--drift:66px"></i><i style="--x:15%;--delay:-9.5s;--duration:8.4s;--drift:9px"></i><i style="--x:41%;--delay:-4.6s;--duration:6.5s;--drift:47px"></i><i style="--x:26%;--delay:-0.7s;--duration:12.1s;--drift:78px"></i><i style="--x:4%;--delay:-9.7s;--duration:11.6s;--drift:68px"></i><i style="--x:22%;--delay:-2.2s;--duration:8.6s;--drift:30px"></i><i style="--x:56%;--delay:-1.5s;--duration:7.0s;--drift:-29px"></i><i style="--x:77%;--delay:-2.8s;--duration:9.6s;--drift:41px"></i></div></div>
-<a class="skip" href="#main">Skip to content</a>
-<header class="top"><a class="brand" href="#home"><span class="mark" aria-label="DMC">DMC</span><span>LOST LEGACY<small>CREATIVE RECRUITMENT</small></span></a>
-<nav aria-label="Main navigation"><a href="#vision">Vision</a><a href="#roles">Roles</a><a href="#details">Project details</a><a href="#showcase">Artwork</a><a class="nav-apply" href="https://forms.gle/WHCs2egGxGCDf4KV8">Apply ↗</a></nav></header>
-<main id="main" tabindex="-1">
-<section class="hero" id="home">
-<div class="hero-scene cinematic-scene" aria-hidden="true">
-<div class="blood-moon"></div><div class="cloud-band cloud-back"></div><div class="cloud-band cloud-front"></div>
-<div class="scene-shade"></div>
-</div>
-<div class="hero-content"><p class="eyebrow"><span class="line"></span> Independent fan-anime project</p>
-<h1>Devil May Cry<span>The Lost Legacy</span></h1>
-<div class="world-switch" aria-label="World atmosphere"><button type="button" data-world-choice="human" aria-pressed="true">Human World</button><button type="button" data-world-choice="demon" aria-pressed="false">Demon World</button></div>
-<p class="tagline">Two Worlds. One Forgotten Truth.</p>
-<div class="actions"><a class="primary" href="https://forms.gle/WHCs2egGxGCDf4KV8">Apply to the team <span>↗</span></a><a class="secondary" href="#roles">Explore roles <span>↓</span></a></div>
-</div>
-<div class="hero-controls"><a href="#vision">SCROLL TO EXPLORE ↓</a><label for="pause-motion"><span class="pause-on">Ⅱ Pause motion</span><span class="pause-off">▶ Resume motion</span></label></div>
-</section>
-<section class="section vision" id="vision"><div class="section-heading"><p class="eyebrow">01 / The vision</p><h2>A story between worlds.</h2></div>
-<div class="prose"><p>I'm developing <strong>Devil May Cry: The Lost Legacy</strong>, an independent, noncommercial fan-anime, and I'm looking for creative people who would like to help bring it to life.</p>
-<p>Set within the Devil May Cry universe, the project features an original storyline, original characters, new mythology, supernatural conflicts, and a mystery reaching back to the origins of two worlds.</p>
-<p>The vision is a dark, cinematic anime with supernatural action, compelling characters, emotional storytelling, and an expansive narrative.</p></div></section>
-<section class="section roles" id="roles"><div class="section-heading"><p class="eyebrow">02 / Creative team</p><h2>Find your role.</h2><p>Open any role to explore the skills we're looking for.</p></div>
-<div class="role-grid"><details class="role"><summary><span class="number">01 /</span><span class="symbol" aria-hidden="true">✎</span><strong>Writing & Story</strong><span class="expand" aria-hidden="true"></span></summary><p>Scriptwriting, dialogue, story editing and narrative development.</p></details><details class="role"><summary><span class="number">02 /</span><span class="symbol" aria-hidden="true">◇</span><strong>Character & Environment Art</strong><span class="expand" aria-hidden="true"></span></summary><p>Character illustrations, concept art, backgrounds and production designs.</p></details><details class="role"><summary><span class="number">03 /</span><span class="symbol" aria-hidden="true">✧</span><strong>AI-Assisted Art & Animation</strong><span class="expand" aria-hidden="true"></span></summary><p>ComfyUI, image generation, image-to-video and visual development.</p></details><details class="role"><summary><span class="number">04 /</span><span class="symbol" aria-hidden="true">◈</span><strong>Traditional Animation</strong><span class="expand" aria-hidden="true"></span></summary><p>2D animation, drawing, painting and illustration.</p></details><details class="role"><summary><span class="number">05 /</span><span class="symbol" aria-hidden="true">◉</span><strong>Voice Acting</strong><span class="expand" aria-hidden="true"></span></summary><p>Character voices, dialogue performances and voice direction.</p></details><details class="role"><summary><span class="number">06 /</span><span class="symbol" aria-hidden="true">▣</span><strong>Editing & Compositing</strong><span class="expand" aria-hidden="true"></span></summary><p>Scene assembly, visual effects, transitions and final production.</p></details><details class="role"><summary><span class="number">07 /</span><span class="symbol" aria-hidden="true">♫</span><strong>Music & Sound Design</strong><span class="expand" aria-hidden="true"></span></summary><p>Original music, atmospheric soundscapes, effects and audio production.</p></details></div>
-<p class="note">You don't need experience in every area. One useful skill or a willingness to learn and contribute is welcome.</p></section>
-<section class="section details" id="details"><div class="section-heading"><p class="eyebrow">03 / Production</p><h2>Many ways to create.</h2></div>
-<div class="prose"><p>AI-assisted production is part of the initial development. Traditional animation, traditional artwork, AI-assisted production, and hybrid approaches are all welcome. The production method should serve the finished series.</p></div>
-<div class="terms"><h3>What to know</h3><ul><li>Unpaid, voluntary passion project with no commercial intentions or guaranteed compensation.</li><li>Contributors receive appropriate credit. Creative collaboration and input are encouraged.</li><li>Commit only to what you can reasonably manage.</li><li>Contributors retain ownership of their original work, subject to clearly agreed permissions for project use.</li></ul>
-<p>The initial goal is to assemble a small team and develop a short proof of concept before larger-scale production.</p></div></section>
-<!-- To release the showcase, remove hidden here and from the Artwork navigation link. -->
-<section class="section showcase" id="showcase">
-<div class="section-heading"><p class="eyebrow">04 / Art archive</p><h2>Artwork showcase.</h2><p>Selected artwork and visual development from The Lost Legacy.</p></div>
-<div class="gallery-grid">
-<!-- Replace this placeholder with a figure and an image when artwork is ready.
+  <div class="sound-panel" aria-label="Experience controls">
+    <button id="sound-toggle" type="button" aria-pressed="false">♪ Music off</button>
+    <label class="volume-label">Volume <input id="volume" type="range" min="0" max="100" value="35"></label>
+    <button id="replay" type="button">↻ Replay intro</button>
+    <label class="file-label">Choose track<input id="track-file" type="file" accept="audio/*"></label>
+    <audio id="soundtrack" src="assets/The Devil in Me.flac" preload="auto" loop></audio>
+    <span id="sound-status" role="status" class="sound-status"></span>
+  </div>
+  <input type="checkbox" id="pause-motion" class="pause-motion">
+  <div class="page-atmosphere" aria-hidden="true">
+    <div class="ambient-glow"></div>
+    <div class="embers"><i style="--x:29%;--delay:-4.7s;--duration:8.9s;--drift:-48px"></i><i
+        style="--x:24%;--delay:-9.0s;--duration:6.7s;--drift:-59px"></i><i
+        style="--x:17%;--delay:-3.1s;--duration:11.6s;--drift:49px"></i><i
+        style="--x:26%;--delay:-5.1s;--duration:10.6s;--drift:-73px"></i><i
+        style="--x:58%;--delay:-6.2s;--duration:9.4s;--drift:19px"></i><i
+        style="--x:63%;--delay:-7.3s;--duration:7.7s;--drift:23px"></i><i
+        style="--x:11%;--delay:-6.2s;--duration:7.9s;--drift:-75px"></i><i
+        style="--x:89%;--delay:-3.4s;--duration:9.8s;--drift:24px"></i><i
+        style="--x:60%;--delay:-4.8s;--duration:11.1s;--drift:-51px"></i><i
+        style="--x:84%;--delay:-3.3s;--duration:7.1s;--drift:-64px"></i><i
+        style="--x:49%;--delay:-7.9s;--duration:11.8s;--drift:16px"></i><i
+        style="--x:13%;--delay:-8.4s;--duration:6.8s;--drift:6px"></i><i
+        style="--x:30%;--delay:-8.8s;--duration:7.0s;--drift:47px"></i><i
+        style="--x:83%;--delay:-6.6s;--duration:12.2s;--drift:-27px"></i><i
+        style="--x:74%;--delay:-1.8s;--duration:10.3s;--drift:-64px"></i><i
+        style="--x:69%;--delay:-0.4s;--duration:9.6s;--drift:-31px"></i><i
+        style="--x:18%;--delay:-7.4s;--duration:9.4s;--drift:69px"></i><i
+        style="--x:56%;--delay:-3.6s;--duration:10.0s;--drift:11px"></i><i
+        style="--x:54%;--delay:-1.7s;--duration:7.5s;--drift:73px"></i><i
+        style="--x:12%;--delay:-6.8s;--duration:10.9s;--drift:0px"></i><i
+        style="--x:89%;--delay:-4.5s;--duration:10.6s;--drift:46px"></i><i
+        style="--x:64%;--delay:-7.9s;--duration:7.7s;--drift:-1px"></i><i
+        style="--x:19%;--delay:-4.5s;--duration:9.8s;--drift:-8px"></i><i
+        style="--x:65%;--delay:-8.4s;--duration:6.9s;--drift:49px"></i><i
+        style="--x:89%;--delay:-6.9s;--duration:7.9s;--drift:8px"></i><i
+        style="--x:31%;--delay:-0.1s;--duration:8.3s;--drift:7px"></i><i
+        style="--x:28%;--delay:-3.4s;--duration:6.7s;--drift:28px"></i><i
+        style="--x:32%;--delay:-4.8s;--duration:8.4s;--drift:26px"></i><i
+        style="--x:22%;--delay:-8.4s;--duration:9.0s;--drift:-51px"></i><i
+        style="--x:21%;--delay:-8.4s;--duration:11.9s;--drift:-74px"></i><i
+        style="--x:25%;--delay:-9.8s;--duration:7.5s;--drift:-4px"></i><i
+        style="--x:14%;--delay:-0.1s;--duration:11.5s;--drift:17px"></i><i
+        style="--x:43%;--delay:-2.1s;--duration:10.1s;--drift:31px"></i><i
+        style="--x:29%;--delay:-1.7s;--duration:9.1s;--drift:64px"></i><i
+        style="--x:57%;--delay:-5.2s;--duration:9.1s;--drift:-60px"></i><i
+        style="--x:75%;--delay:-0.8s;--duration:8.3s;--drift:-56px"></i><i
+        style="--x:4%;--delay:-1.0s;--duration:10.7s;--drift:-53px"></i><i
+        style="--x:97%;--delay:-6.6s;--duration:9.8s;--drift:12px"></i><i
+        style="--x:19%;--delay:-6.4s;--duration:9.6s;--drift:-42px"></i><i
+        style="--x:77%;--delay:-0.8s;--duration:7.7s;--drift:-76px"></i><i
+        style="--x:17%;--delay:-4.3s;--duration:8.9s;--drift:66px"></i><i
+        style="--x:15%;--delay:-9.5s;--duration:8.4s;--drift:9px"></i><i
+        style="--x:41%;--delay:-4.6s;--duration:6.5s;--drift:47px"></i><i
+        style="--x:26%;--delay:-0.7s;--duration:12.1s;--drift:78px"></i><i
+        style="--x:4%;--delay:-9.7s;--duration:11.6s;--drift:68px"></i><i
+        style="--x:22%;--delay:-2.2s;--duration:8.6s;--drift:30px"></i><i
+        style="--x:56%;--delay:-1.5s;--duration:7.0s;--drift:-29px"></i><i
+        style="--x:77%;--delay:-2.8s;--duration:9.6s;--drift:41px"></i></div>
+  </div>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top"><a class="brand" href="#home"><span class="mark" aria-label="DMC">DMC</span><span>LOST
+        LEGACY<small>CREATIVE RECRUITMENT</small></span></a>
+    <nav aria-label="Main navigation"><a href="#vision">Vision</a><a href="#roles">Roles</a><a href="#details">Project
+        details</a><a href="#showcase">Artwork</a><a class="nav-apply" href="https://forms.gle/WHCs2egGxGCDf4KV8">Apply
+        ↗</a></nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="hero" id="home">
+      <div class="hero-scene cinematic-scene" aria-hidden="true">
+        <div class="blood-moon"></div>
+        <div class="cloud-band cloud-back"></div>
+        <div class="cloud-band cloud-front"></div>
+        <div class="scene-shade"></div>
+      </div>
+      <div class="hero-content">
+        <p class="eyebrow"><span class="line"></span> Independent fan-anime project</p>
+        <h1>Devil May Cry<span>The Lost Legacy</span></h1>
+        <div class="world-switch" aria-label="World atmosphere"><button type="button" data-world-choice="human"
+            aria-pressed="true">Human World</button><button type="button" data-world-choice="demon"
+            aria-pressed="false">Demon World</button></div>
+        <p class="tagline">Two Worlds. One Forgotten Truth.</p>
+        <div class="actions"><a class="primary" href="https://forms.gle/WHCs2egGxGCDf4KV8">Apply to the team
+            <span>↗</span></a><a class="secondary" href="#roles">Explore roles <span>↓</span></a></div>
+      </div>
+      <div class="hero-controls"><a href="#vision">SCROLL TO EXPLORE ↓</a><label for="pause-motion"><span
+            class="pause-on">Ⅱ Pause motion</span><span class="pause-off">▶ Resume motion</span></label></div>
+    </section>
+    <section class="section vision" id="vision">
+      <div class="section-heading">
+        <p class="eyebrow">01 / The vision</p>
+        <h2>A story between worlds.</h2>
+      </div>
+      <div class="prose">
+        <p>I'm developing <strong>Devil May Cry: The Lost Legacy</strong>, an independent, noncommercial fan-anime, and
+          I'm looking for creative people who would like to help bring it to life.</p>
+        <p>Set within the Devil May Cry universe, the project features an original storyline, original characters, new
+          mythology, supernatural conflicts, and a mystery reaching back to the origins of two worlds.</p>
+        <p>The vision is a dark, cinematic anime with supernatural action, compelling characters, emotional
+          storytelling, and an expansive narrative.</p>
+      </div>
+    </section>
+    <section class="section roles" id="roles">
+      <div class="section-heading">
+        <p class="eyebrow">02 / Creative team</p>
+        <h2>Find your role.</h2>
+        <p>Open any role to explore the skills we're looking for.</p>
+      </div>
+      <div class="role-grid">
+        <details class="role">
+          <summary><span class="number">01 /</span><span class="symbol" aria-hidden="true">✎</span><strong>Writing &
+              Story</strong><span class="expand" aria-hidden="true"></span></summary>
+          <p>Scriptwriting, dialogue, story editing and narrative development.</p>
+        </details>
+        <details class="role">
+          <summary><span class="number">02 /</span><span class="symbol" aria-hidden="true">◇</span><strong>Character &
+              Environment Art</strong><span class="expand" aria-hidden="true"></span></summary>
+          <p>Character illustrations, concept art, backgrounds and production designs.</p>
+        </details>
+        <details class="role">
+          <summary><span class="number">03 /</span><span class="symbol" aria-hidden="true">✧</span><strong>AI-Assisted
+              Art & Animation</strong><span class="expand" aria-hidden="true"></span></summary>
+          <p>ComfyUI, image generation, image-to-video and visual development.</p>
+        </details>
+        <details class="role">
+          <summary><span class="number">04 /</span><span class="symbol" aria-hidden="true">◈</span><strong>Traditional
+              Animation</strong><span class="expand" aria-hidden="true"></span></summary>
+          <p>2D animation, drawing, painting and illustration.</p>
+        </details>
+        <details class="role">
+          <summary><span class="number">05 /</span><span class="symbol" aria-hidden="true">◉</span><strong>Voice
+              Acting</strong><span class="expand" aria-hidden="true"></span></summary>
+          <p>Character voices, dialogue performances and voice direction.</p>
+        </details>
+        <details class="role">
+          <summary><span class="number">06 /</span><span class="symbol" aria-hidden="true">▣</span><strong>Editing &
+              Compositing</strong><span class="expand" aria-hidden="true"></span></summary>
+          <p>Scene assembly, visual effects, transitions and final production.</p>
+        </details>
+        <details class="role">
+          <summary><span class="number">07 /</span><span class="symbol" aria-hidden="true">♫</span><strong>Music & Sound
+              Design</strong><span class="expand" aria-hidden="true"></span></summary>
+          <p>Original music, atmospheric soundscapes, effects and audio production.</p>
+        </details>
+      </div>
+      <p class="note">You don't need experience in every area. One useful skill or a willingness to learn and contribute
+        is welcome.</p>
+    </section>
+    <section class="section details" id="details">
+      <div class="section-heading">
+        <p class="eyebrow">03 / Production</p>
+        <h2>Many ways to create.</h2>
+      </div>
+      <div class="prose">
+        <p>AI-assisted production is part of the initial development. Traditional animation, traditional artwork,
+          AI-assisted production, and hybrid approaches are all welcome. The production method should serve the finished
+          series.</p>
+      </div>
+      <div class="terms">
+        <h3>What to know</h3>
+        <ul>
+          <li>Unpaid, voluntary passion project with no commercial intentions or guaranteed compensation.</li>
+          <li>Contributors receive appropriate credit. Creative collaboration and input are encouraged.</li>
+          <li>Commit only to what you can reasonably manage.</li>
+          <li>Contributors retain ownership of their original work, subject to clearly agreed permissions for project
+            use.</li>
+        </ul>
+        <p>The initial goal is to assemble a small team and develop a short proof of concept before larger-scale
+          production.</p>
+      </div>
+    </section>
+    <!-- To release the showcase, remove hidden here and from the Artwork navigation link. -->
+    <section class="section showcase" id="showcase">
+      <div class="section-heading">
+        <p class="eyebrow">04 / Art archive</p>
+        <h2>Artwork showcase.</h2>
+        <p>Selected artwork and visual development from The Lost Legacy.</p>
+      </div>
+      <div class="gallery-grid">
+        <!-- Replace this placeholder with a figure and an image when artwork is ready.
 <figure><img src="art/first-artwork.jpg" alt="Describe the artwork"><figcaption>Artwork title · Artist credit</figcaption></figure>
 -->
-<figure><img src="art/Noxis_AI_Character_Reference.png" alt="AI Generated Character Reference"><figcaption>Noxis AI Character Reference · Adam Bruner (ChatGPT)</figcaption></figure>
-</div>
-</section>
-<section class="join"><p class="eyebrow">05 / Join the team</p><h2>Let's build something extraordinary.</h2>
-<p>Share your skills, interests, and the contribution you'd like to make. A professional portfolio isn't required. Enthusiasm, creativity, and a willingness to collaborate are welcome.</p>
-<a class="primary" href="https://forms.gle/WHCs2egGxGCDf4KV8">Open application form <span>↗</span></a></section>
-</main>
-<footer><span>DEVIL MAY CRY / THE LOST LEGACY</span><p>Unofficial, noncommercial fan-created project. Not affiliated with, endorsed by, or sponsored by Capcom. Devil May Cry and its associated intellectual property belong to their respective owners.</p><a href="#home">Back to top ↑</a></footer>
-</body></html>
+        <figure><img src="art/Noxis_AI_Character_Reference.png" alt="AI Generated Character Reference">
+          <figcaption>Noxis AI Character Reference · Adam Bruner (ChatGPT)</figcaption>
+        </figure>
+      </div>
+      <aside class="discord-card" id="discord-card" aria-labelledby="discord-heading">
+        <div class="discord-heading">
+          <p class="eyebrow">Community</p>
+          <h3 id="discord-heading">Discord server</h3>
+        </div>
+        <p id="discord-status" role="status">Loading server information…</p>
+        <a id="discord-join" class="primary" target="_blank" rel="noopener noreferrer" hidden>Join Discord ↗</a>
+        <div id="discord-fallback" hidden></div>
+      </aside>
+    </section>
+    <section class="join">
+      <p class="eyebrow">05 / Join the team</p>
+      <h2>Let's build something extraordinary.</h2>
+      <p>Share your skills, interests, and the contribution you'd like to make. A professional portfolio isn't required.
+        Enthusiasm, creativity, and a willingness to collaborate are welcome.</p>
+      <a class="primary" href="https://forms.gle/WHCs2egGxGCDf4KV8">Open application form <span>↗</span></a>
+    </section>
+  </main>
+  <footer><span>DEVIL MAY CRY / THE LOST LEGACY</span>
+    <p>Unofficial, noncommercial fan-created project. Not affiliated with, endorsed by, or sponsored by Capcom. Devil
+      May Cry and its associated intellectual property belong to their respective owners.</p><a href="#home">Back to top
+      ↑</a>
+  </footer>
+</body>
+
+</html>
