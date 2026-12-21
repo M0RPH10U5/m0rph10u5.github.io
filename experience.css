@@ -1,0 +1,63 @@
+﻿body[data-world="demon"]{--red:#b29bff;--blue:#e2bcff;--border:#493363}
+body[data-world="demon"] .page-atmosphere{filter:hue-rotate(225deg)}
+body[data-world="demon"] .cinematic-scene,body[data-world="demon"] .intro-moon{filter:hue-rotate(225deg)}
+.cinematic-scene{background:radial-gradient(ellipse at 50% 45%,#69263d 0%,#291b31 40%,#12121e 75%)}
+.blood-moon,.intro-moon{background:url("assets/blood-moon.svg") center/contain no-repeat;aspect-ratio:1;border-radius:50%;filter:drop-shadow(0 0 30px #c22c3988)}
+.blood-moon{position:absolute;left:50%;top:4%;width:clamp(260px,37vw,560px);transform:translateX(-50%)}
+.cloud-band,.intro-cloud{position:absolute;left:-35%;width:170%;height:32%;background:url("assets/cloud-0.svg") center/100% 100% no-repeat;pointer-events:none}
+.cloud-back{top:23%;opacity:.8;animation:cloud-travel 32s ease-in-out infinite alternate}
+.cloud-front{top:42%;height:37%;background-image:url("assets/cloud-1.svg");opacity:.95;animation:cloud-travel 22s ease-in-out infinite alternate-reverse}
+.cinematic-scene .scene-shade{background:linear-gradient(0deg,#100e17 0%,#100e1755 35%,transparent 70%)}
+.hero-content{padding:95px 0 35px}
+.hero .eyebrow,.hero h1,.hero .tagline{text-shadow:0 2px 16px #120914}
+.world-switch{display:inline-flex;gap:4px;margin:0 0 12px;padding:4px;border:1px solid #72536a;background:#15101acc;border-radius:30px}
+button,.file-label{font:inherit;cursor:pointer;color:var(--ink)}
+.world-switch button,.sound-panel button,.file-label,.skip-intro{border:1px solid #695268;background:#211825;border-radius:24px;padding:7px 13px;font-size:12px}
+.world-switch button[aria-pressed="true"]{background:#80333b;border-color:#e57569}
+.world-switch button:focus-visible,button:focus-visible,.file-label:focus-within{outline:3px solid var(--blue);outline-offset:3px}
+.sound-panel{position:relative;z-index:5;display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px;padding:8px clamp(16px,5vw,80px);background:#17111e;border-bottom:1px solid var(--border)}
+.file-label input{position:absolute;width:1px;height:1px;opacity:0}
+.sound-status{font-size:12px;color:var(--muted)}
+.intro{position:fixed;inset:0;z-index:100;overflow:hidden;display:grid;place-items:center;background:radial-gradient(ellipse at center,#4e1a2a,#130d18 65%,#090810);color:#fff;transition:opacity .75s,visibility .75s}
+body:not(.intro-active) .intro{opacity:0;visibility:hidden;pointer-events:none}
+body.intro-active{overflow:hidden}
+.intro-moon{position:absolute;width:min(65vw,65vh);top:45%;left:50%;transform:translate(-50%,-50%);animation:moon-appear 2.2s ease-out both}
+.intro-cloud{top:36%;height:32%;animation:intro-cloud 5s ease-in-out both;opacity:.95}
+.intro-title{position:relative;text-align:center;text-shadow:0 3px 22px #100610;animation:title-appear 1.8s 1s both}
+.intro-title p,.intro-title span{letter-spacing:.25em;font-size:clamp(10px,2vw,16px);display:block}
+.intro-title strong{display:block;font:700 clamp(48px,9vw,130px)/1 Georgia,serif;text-transform:uppercase;letter-spacing:-.06em}
+.skip-intro{position:absolute;bottom:24px;right:24px}
+@keyframes moon-appear{from{opacity:0;transform:translate(-50%,-50%) scale(1.2)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+@keyframes title-appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes intro-cloud{from{transform:translateX(-8%)}to{transform:translateX(8%)}}
+@keyframes cloud-travel{from{transform:translateX(-8%)}to{transform:translateX(8%)}}
+@media(max-width:760px){.blood-moon{top:5%;width:65vw}.hero-content{padding:80px 0 35px}.sound-panel{justify-content:center}}
+@media(prefers-reduced-motion:reduce){.cloud-band,.intro *{animation:none!important}.intro{transition:none}}
+.volume-label{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+.volume-label input{width:80px;accent-color:var(--red)}
+
+.entry-splash{position:fixed;inset:0;z-index:200;background:#000;color:#fff;display:grid;place-items:center;padding:24px;text-align:center}
+.entry-splash[hidden]{display:none!important}
+.entry-content{max-width:900px}
+.entry-content h1{font:400 clamp(28px,5vw,72px)/1.18 Georgia,"Times New Roman",serif;letter-spacing:.015em;text-transform:none;margin:0 0 36px;text-shadow:none}
+#enter-site{background:transparent;color:#fff;border:1px solid #aaa;border-radius:2px;padding:12px 46px;font-size:15px;letter-spacing:.18em;text-transform:uppercase}
+#enter-site:hover{background:#202020;border-color:#fff}
+body.splash-active{overflow:hidden}
+main:focus{outline:none}
+
+/* The threshold */
+.entry-splash{overflow:hidden;isolation:isolate;background:#080609}
+.entry-scene{position:absolute;inset:0;pointer-events:none;z-index:-1;overflow:hidden;background:radial-gradient(ellipse at 50% 38%,#47141e 0%,#1d0c15 38%,#080609 75%)}
+.entry-moon{position:absolute;left:50%;top:7%;width:min(51vw,55vh,520px);aspect-ratio:1;background:url("assets/blood-moon.svg") center/contain no-repeat;transform:translateX(-50%);filter:drop-shadow(0 0 25px #b5273999);animation:threshold-glow 5s ease-in-out infinite alternate}
+.entry-cloud{position:absolute;left:-35%;width:170%;height:30%;background:url("assets/cloud-0.svg") center/100% 100% no-repeat}
+.entry-cloud-back{top:22%;opacity:.8;animation:cloud-travel 38s ease-in-out infinite alternate}
+.entry-cloud-front{top:36%;height:35%;background-image:url("assets/cloud-1.svg");opacity:.9;animation:cloud-travel 26s ease-in-out infinite alternate-reverse}
+.entry-vignette{position:absolute;inset:0;background:linear-gradient(0deg,#080609 0%,#08060955 30%,transparent 65%),radial-gradient(ellipse at center,transparent 35%,#080609aa 85%)}
+.entry-content{position:relative;z-index:1;align-self:center;margin-top:min(20vh,180px)}
+.entry-content h1{color:#f4e9e4;text-shadow:0 2px 20px #10060a,0 0 35px #4a1018;margin-bottom:28px}
+.entry-kicker{color:#f19a88;text-transform:uppercase;letter-spacing:.25em;font-size:11px;font-weight:700;margin-bottom:18px}
+#enter-site{border-color:#c46a62;background:#170d13bb;box-shadow:0 0 22px #ac3d3644;transition:background .2s,box-shadow .2s}
+#enter-site:hover,#enter-site:focus-visible{background:#57232b;box-shadow:0 0 28px #d45a4977}
+@keyframes threshold-glow{from{filter:drop-shadow(0 0 20px #a6243655)}to{filter:drop-shadow(0 0 42px #d23b4799)}}
+@media(max-width:600px){.entry-moon{width:min(76vw,42vh);top:10%}.entry-content{margin-top:15vh}.entry-kicker{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.entry-moon,.entry-cloud{animation:none!important}#enter-site{transition:none}}
