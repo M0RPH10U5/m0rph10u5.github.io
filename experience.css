@@ -61,3 +61,6 @@ main:focus{outline:none}
 @keyframes threshold-glow{from{filter:drop-shadow(0 0 20px #a6243655)}to{filter:drop-shadow(0 0 42px #d23b4799)}}
 @media(max-width:600px){.entry-moon{width:min(76vw,42vh);top:10%}.entry-content{margin-top:15vh}.entry-kicker{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.entry-moon,.entry-cloud{animation:none!important}#enter-site{transition:none}}
+
+/* Keep the entry and intro overlays out of the layout once dismissed. */
+.intro[hidden],.entry-splash[hidden]{display:none!important}

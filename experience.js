@@ -7,18 +7,21 @@
   function finishIntro() {
     clearTimeout(timer);
     body.classList.remove("intro-active");
+    intro.hidden = true;
     intro.inert = true;
-    if (!body.classList.contains("splash-active")) document.getElementById("main").focus({ preventScroll: true });
+    document.getElementById("main").focus({ preventScroll: true });
   }
   function playIntro() {
     clearTimeout(timer);
     if (reduced.matches) { finishIntro(); return; }
-    intro.inert = false;
-    body.classList.add("intro-active");
-    intro.querySelectorAll(".intro-moon,.intro-cloud,.intro-title").forEach(el => {
-      el.getAnimations().forEach(animation => { animation.cancel(); animation.play(); });
-    });
+    // Schedule the exit before starting any visual effects.
     timer = setTimeout(finishIntro, 4800);
+    intro.hidden = false;
+    intro.inert = false;
+    body.classList.remove("intro-active");
+    // Restart CSS animations without relying on the Web Animations API.
+    void intro.offsetWidth;
+    body.classList.add("intro-active");
   }
   skip.addEventListener("click", finishIntro);
   document.getElementById("replay").addEventListener("click", playIntro);
@@ -76,11 +79,15 @@
       updateSound();
       status.textContent = "Soundtrack could not start. Use Enable music to try again.";
     });
-    playIntro();
     splash.hidden = true;
     body.classList.remove("splash-active");
     background.forEach(el => { el.inert = false; });
-    if (!reduced.matches) intro.querySelector(".skip-intro").focus();
-    else document.getElementById("main").focus();
+    try {
+      playIntro();
+      if (!reduced.matches) skip.focus({ preventScroll: true });
+    } catch (error) {
+      console.error("Intro could not start:", error);
+      finishIntro();
+    }
   }, { once: true });
 })();
