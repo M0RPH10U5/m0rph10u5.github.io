@@ -242,3 +242,69 @@
         animation: none
     }
 }
+
+.episode-list {
+    display: grid;
+    gap: 24px
+}
+
+.episode-card {
+    overflow: hidden;
+    background: #1c1624;
+    border: 1px solid #493344;
+    border-radius: 5px
+}
+
+.episode-poster {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 16/7;
+    background: radial-gradient(ellipse, #5b253b88, #171321 70%), url("assets/blood-moon.svg") center/auto 90% no-repeat, #100e17
+}
+
+.episode-poster strong {
+    font: 700 clamp(28px, 4vw, 60px) "Cinzel Decorative", Georgia, serif;
+    text-shadow: 0 2px 12px #100e17
+}
+
+.episode-copy {
+    padding: clamp(20px, 3vw, 36px)
+}
+
+.episode-copy h3 {
+    font: 700 clamp(24px, 3vw, 40px) "Cinzel", Georgia, serif;
+    margin-bottom: 10px
+}
+
+.episode-copy p:not(.eyebrow) {
+    color: var(--muted)
+}
+
+.episode-video video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16/9;
+    background: #000
+}
+
+@media(max-width:1200px) {
+    .top {
+        flex-wrap: wrap
+    }
+
+    .top nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 14px
+    }
+
+    .top nav a:not([hidden]) {
+        display: inline-flex
+    }
+
+    html {
+        scroll-padding-top: 145px
+    }
+}

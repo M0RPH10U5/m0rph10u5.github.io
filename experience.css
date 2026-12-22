@@ -540,57 +540,92 @@ h3,
   display: none !important
 }
 
-.discord-columns {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
-  margin-top: 28px;
+/* Discord Community Panel */
+
+.discord-card .primary {
+  margin-bottom: 24px;
 }
 
+.discord-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 12px;
+}
+
+/* Channel and member panels */
+
 .discord-list {
-  padding: 18px;
+  min-width: 0;
+  padding: 20px;
+  background: linear-gradient(145deg, #211723, #15111b);
   border: 1px solid #674153;
-  border-radius: 6px;
-  background: #15111b;
+  border-radius: 8px;
 }
 
 .discord-list h4 {
   font-family: "Cinzel", Georgia, serif;
+  font-size: 19px;
+  font-weight: 700;
   color: #e8a494;
-  font-size: 18px;
-  margin: 0 0 14px;
+  margin: 0 0 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #493344;
 }
+
+/* Remove default browser list styling */
 
 .discord-list ul {
   list-style: none;
   margin: 0;
   padding: 0;
-  max-height: 320px;
+  max-height: 360px;
   overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #674153 #15111b;
 }
 
 .discord-list li {
-  padding: 9px 10px;
-  margin-bottom: 6px;
-  background: #231a28;
-  border-radius: 4px;
+  list-style: none;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  border: 1px solid #392a3b;
+  border-radius: 5px;
+  background: #281c2c;
   color: #eee5e3;
+  font-size: 14px;
+  overflow-wrap: anywhere;
 }
 
-.discord-member {
+.discord-list li:last-child {
+  margin-bottom: 0;
+}
+
+/* Member rows */
+
+.discord-list .discord-member {
   display: flex;
   align-items: center;
   gap: 10px;
 }
 
+/* Member avatars */
+
 .discord-avatar {
-  width: 32px;
-  height: 32px;
+  display: block;
+  width: 38px;
+  height: 38px;
+  max-width: 38px;
+  flex-shrink: 0;
   border-radius: 50%;
   object-fit: cover;
+  border: 1px solid #805062;
 }
 
+/* Presence indicators */
+
 .discord-indicator {
+  display: inline-block;
   width: 10px;
   height: 10px;
   flex-shrink: 0;
@@ -604,22 +639,39 @@ h3,
 
 .discord-indicator.idle {
   background: #f0b232;
+  box-shadow: 0 0 8px #f0b23255;
 }
 
 .discord-indicator.dnd {
   background: #ed4245;
+  box-shadow: 0 0 8px #ed424555;
 }
 
 .discord-indicator.offline {
   background: #747f8d;
 }
 
+/* Join button visibility */
+
 .discord-card [hidden] {
   display: none !important;
 }
 
+/* Mobile layout */
+
 @media (max-width: 700px) {
   .discord-columns {
     grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .discord-list {
+    padding: 15px;
+  }
+
+  .discord-avatar {
+    width: 32px;
+    height: 32px;
+    max-width: 32px;
   }
 }
