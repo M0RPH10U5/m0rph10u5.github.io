@@ -1,0 +1,244 @@
+.archive-page {
+    position: relative;
+    isolation: isolate
+}
+
+.archive-atmosphere {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 75% 20%, #47203688, transparent 48%), radial-gradient(ellipse at 15% 80%, #25345177, transparent 40%), #100e17
+}
+
+.archive-page .top nav a[aria-current="page"] {
+    color: #ff9a82
+}
+
+.archive-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    min-height: clamp(330px, 48vh, 540px);
+    padding: 70px 24px;
+    text-align: center;
+    background: radial-gradient(ellipse at center, #64263b88, #171321 70%, #100e17)
+}
+
+.archive-moon {
+    position: absolute;
+    z-index: -1;
+    left: 50%;
+    top: 50%;
+    width: clamp(230px, 32vw, 480px);
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    background: url("assets/blood-moon.svg") center/contain no-repeat;
+    filter: drop-shadow(0 0 35px #b5273966);
+    opacity: .65
+}
+
+.archive-hero:after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 20% -35%;
+    background: url("assets/cloud-0.svg") center/100% 100% no-repeat;
+    opacity: .7;
+    animation: archive-cloud 30s ease-in-out infinite alternate;
+    pointer-events: none
+}
+
+.archive-hero-content {
+    max-width: 900px;
+    text-shadow: 0 2px 18px #120811
+}
+
+.archive-hero h1 {
+    font: 700 clamp(38px, 6vw, 88px)/1.08 "Cinzel Decorative", Georgia, serif;
+    letter-spacing: -.035em;
+    text-transform: uppercase;
+    margin: 0 0 18px
+}
+
+.archive-hero p:last-child {
+    font: italic clamp(18px, 2vw, 28px)/1.4 Georgia, serif;
+    color: #f0dcd7;
+    margin: 0
+}
+
+.archive-section h2,
+.archive-section h3,
+.phase-title,
+.archive-jumps {
+    font-family: "Cinzel", Georgia, serif
+}
+
+.archive-section .section-heading {
+    margin-bottom: 26px
+}
+
+.phase-list,
+.codex-entries {
+    display: grid;
+    gap: 12px
+}
+
+.phase {
+    border: 1px solid #493344;
+    border-radius: 5px;
+    background: linear-gradient(135deg, #241a29, #17131e)
+}
+
+.phase summary {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    cursor: pointer;
+    list-style: none;
+    padding: 20px;
+    flex-wrap: wrap
+}
+
+.phase summary::-webkit-details-marker {
+    display: none
+}
+
+.phase summary:after {
+    content: "+";
+    color: #86b9ff;
+    font-size: 22px
+}
+
+.phase[open] summary:after {
+    content: "−"
+}
+
+.phase-number {
+    font: 700 13px "Cinzel", Georgia, serif;
+    color: #ee7969;
+    min-width: 28px
+}
+
+.phase-title {
+    font-size: clamp(18px, 2vw, 27px);
+    flex: 1;
+    color: #f5e8e2
+}
+
+.phase-status {
+    color: #f1a494;
+    border: 1px solid #78434b;
+    border-radius: 20px;
+    padding: 3px 11px;
+    font-size: 12px
+}
+
+.phase>p {
+    margin: 0;
+    padding: 0 22px 22px;
+    color: var(--muted)
+}
+
+.archive-note {
+    margin: 22px 0 0;
+    color: var(--muted);
+    font-size: 14px
+}
+
+.archive-jumps {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 18px;
+    border-bottom: 1px solid var(--border)
+}
+
+.archive-jumps a {
+    border: 1px solid #644055;
+    border-radius: 24px;
+    padding: 7px 16px;
+    font-size: 13px
+}
+
+.archive-jumps a:hover {
+    background: #402332
+}
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+    gap: 18px
+}
+
+.profile-card {
+    overflow: hidden;
+    background: #1c1624;
+    border: 1px solid #493344;
+    border-radius: 5px
+}
+
+.profile-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4/3;
+    object-fit: cover
+}
+
+.profile-sigil {
+    display: grid;
+    place-items: center;
+    min-height: 180px;
+    font-size: 64px;
+    color: #ef8b76;
+    background: radial-gradient(ellipse, #60273d, #1a1422 70%)
+}
+
+.profile-copy {
+    padding: 20px
+}
+
+.profile-copy h3 {
+    font-size: 26px;
+    margin-bottom: 8px
+}
+
+.profile-copy p:last-child {
+    color: var(--muted);
+    margin-bottom: 0
+}
+
+@keyframes archive-cloud {
+    from {
+        transform: translateX(-7%)
+    }
+
+    to {
+        transform: translateX(7%)
+    }
+}
+
+@media(max-width:900px) {
+    .top {
+        flex-wrap: wrap
+    }
+
+    .top nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 14px
+    }
+
+    .top nav a:not([hidden]) {
+        display: inline-flex
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .archive-hero:after {
+        animation: none
+    }
+}
