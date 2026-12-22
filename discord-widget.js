@@ -2,7 +2,7 @@
     const SERVER_ID = "1582966764524937284";
 
     // Paste your permanent Discord invite here.
-    const INVITE_URL = "https://discord.gg/YOUR-INVITE";
+    const INVITE_URL = "https://discord.gg/7bh9UU7KNW";
 
     const showcase = document.getElementById("showcase");
     const heading = document.getElementById("discord-heading");
@@ -95,7 +95,7 @@
     }
 
     async function loadWidget() {
-        if (loaded || showcase.hidden) return;
+        if (loaded) return;
         loaded = true;
 
         try {
@@ -141,9 +141,4 @@
 
     loadWidget();
 
-    // Load when the hidden Artwork section is released.
-    new MutationObserver(loadWidget).observe(showcase, {
-        attributes: true,
-        attributeFilter: ["hidden"]
-    });
 })();
