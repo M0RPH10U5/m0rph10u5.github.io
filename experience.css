@@ -539,3 +539,87 @@ h3,
 .discord-card [hidden] {
   display: none !important
 }
+
+.discord-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 28px;
+}
+
+.discord-list {
+  padding: 18px;
+  border: 1px solid #674153;
+  border-radius: 6px;
+  background: #15111b;
+}
+
+.discord-list h4 {
+  font-family: "Cinzel", Georgia, serif;
+  color: #e8a494;
+  font-size: 18px;
+  margin: 0 0 14px;
+}
+
+.discord-list ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.discord-list li {
+  padding: 9px 10px;
+  margin-bottom: 6px;
+  background: #231a28;
+  border-radius: 4px;
+  color: #eee5e3;
+}
+
+.discord-member {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.discord-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.discord-indicator {
+  width: 10px;
+  height: 10px;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+
+.discord-indicator.online {
+  background: #43d17c;
+  box-shadow: 0 0 8px #43d17c88;
+}
+
+.discord-indicator.idle {
+  background: #f0b232;
+}
+
+.discord-indicator.dnd {
+  background: #ed4245;
+}
+
+.discord-indicator.offline {
+  background: #747f8d;
+}
+
+.discord-card [hidden] {
+  display: none !important;
+}
+
+@media (max-width: 700px) {
+  .discord-columns {
+    grid-template-columns: 1fr;
+  }
+}
